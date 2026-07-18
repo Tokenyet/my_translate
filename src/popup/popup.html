@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Translate</title><link rel="stylesheet" href="../ui/common.css"><link rel="stylesheet" href="popup.css"></head>
+  <body>
+    <main>
+      <header><div class="logo">譯</div><div><h1 data-i18n="extensionName">My Translate</h1><p id="hostname">—</p></div></header>
+      <section class="card controls">
+        <button id="toggle" class="primary" type="button" data-i18n="translatePage">翻譯此頁</button>
+        <label class="field"><span data-i18n="displayMode">顯示方式</span><select id="displayMode"><option value="bilingual" data-i18n="bilingual">原文下方顯示翻譯</option><option value="replace" data-i18n="replace">取代原文</option></select></label>
+        <label class="switch"><span data-i18n="alwaysTranslate">總是翻譯此網站</span><input id="alwaysTranslate" type="checkbox"></label>
+      </section>
+      <p id="status" class="status"></p>
+      <button id="options" class="secondary wide" type="button" data-i18n="openSettings">開啟設定</button>
+    </main>
+    <script type="module" src="popup.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Privacy Policy — My Translate</title>
+    <meta name="description" content="How My Translate processes webpage text, API keys, translation cache, preferences, and optional AI provider requests.">
+    <link rel="canonical" href="https://tokenyet.github.io/my_translate/privacy.html">
+    <link rel="stylesheet" href="site.css">
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header"><nav class="nav shell" aria-label="Primary navigation"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">譯</span><span>My Translate</span></a><div class="nav-links"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/Tokenyet/my_translate">GitHub</a><div class="language-switcher" aria-label="Language"><a data-language="zh-TW" href="?lang=zh-TW">繁中</a><a data-language="en" href="?lang=en">EN</a></div></div></nav></header>
+
+    <main class="shell" data-lang-panel="zh-TW">
+      <header class="page-hero"><p class="eyebrow">Privacy policy</p><h1>My Translate 隱私政策</h1><p>生效日期：2026 年 7 月 19 日</p></header>
+      <section class="page-content policy-stack">
+        <article class="policy-card"><h2>單一用途</h2><p>My Translate 依使用者指示翻譯一般網頁文字。預設使用 Chrome 內建的裝置端翻譯；使用者也可自行選擇並設定外部 AI 翻譯服務。</p></article>
+        <article class="policy-card"><h2>處理的資料</h2><ul><li><strong>網頁文字：</strong>只有在使用者啟動翻譯，或明確為目前 hostname 啟用自動翻譯時，才會選取符合內容規則的可見文字。</li><li><strong>API Key：</strong>保存在 <code>chrome.storage.local</code>，不會同步，但瀏覽器本機儲存不是加密保管。</li><li><strong>翻譯快取：</strong>原文衍生的雜湊鍵、譯文與儲存時間保存在本機，最多 5,000 筆，可從設定頁清除。</li><li><strong>偏好與網站規則：</strong>翻譯方式、模型、目標語言、顯示樣式、浮動按鈕位置與精確 hostname 自動翻譯規則保存在 <code>chrome.storage.sync</code>。</li></ul></article>
+        <article class="policy-card"><h2>裝置端與外部 provider</h2><p>預設裝置端模式使用 Chrome Language Detector 與 Translator API 在裝置上處理文字，不會把網頁文字送給擴充功能開發者或外部翻譯服務。</p><p>只有使用者選擇 OpenAI 或 OpenAI-compatible provider 時，符合條件的網頁文字與 API Key 才會直接送往使用者設定的 API 端點以完成翻譯。相應服務商如何處理資料，由其政策與使用者帳戶設定決定。</p></article>
+        <article class="policy-card"><h2>資料用途與分享</h2><p>本擴充功能不銷售資料、不用於廣告或信用評估，也不包含分析追蹤、遠端執行碼或開發者營運的代理伺服器。資料只用於完成使用者要求的翻譯、保留設定與減少重複翻譯。</p></article>
+        <article class="policy-card"><h2>控制與刪除</h2><p>使用者可在設定頁清除翻譯快取或重設所有設定。移除擴充功能會刪除瀏覽器本機資料；瀏覽器帳號同步資料的刪除行為由瀏覽器供應商控制。</p></article>
+        <article class="policy-card"><h2>聯絡方式</h2><p>一般問題請使用 <a href="https://github.com/Tokenyet/my_translate/issues">GitHub Issues</a>。安全性問題請使用 <a href="https://github.com/Tokenyet/my_translate/security/advisories/new">GitHub 私密漏洞回報</a>，不要在公開 issue 中附上 API Key、私人頁面內容或敏感網址。</p></article>
+      </section>
+    </main>
+
+    <main class="shell" data-lang-panel="en" hidden>
+      <header class="page-hero"><p class="eyebrow">Privacy policy</p><h1>My Translate Privacy Policy</h1><p>Effective date: July 19, 2026</p></header>
+      <section class="page-content policy-stack">
+        <article class="policy-card"><h2>Single purpose</h2><p>My Translate translates normal webpage text at the user's direction. It uses Chrome's built-in on-device translation by default, while allowing users to configure an external AI translation provider.</p></article>
+        <article class="policy-card"><h2>Data processed</h2><ul><li><strong>Webpage text:</strong> Eligible visible text is selected only after the user starts translation or explicitly enables automatic translation for the exact hostname.</li><li><strong>API key:</strong> Stored in <code>chrome.storage.local</code>. It is not synchronized, but browser local storage is not encrypted credential storage.</li><li><strong>Translation cache:</strong> Source-derived hashes, translated text, and timestamps are stored locally, limited to 5,000 entries, and can be cleared from settings.</li><li><strong>Preferences and site rules:</strong> Translation method, model, target language, display styles, floating-button position, and exact-hostname rules are stored in <code>chrome.storage.sync</code>.</li></ul></article>
+        <article class="policy-card"><h2>On-device and external providers</h2><p>The default mode uses Chrome's Language Detector and Translator APIs to process text on the device. It does not send webpage text to the extension developer or an external translation service.</p><p>Only when the user selects OpenAI or an OpenAI-compatible provider are eligible webpage text and the API key sent directly to the configured endpoint to perform translation. That provider handles data under its own policy and the user's account settings.</p></article>
+        <article class="policy-card"><h2>Data use and sharing</h2><p>The extension does not sell data, use data for advertising or creditworthiness, include analytics, execute remote code, or use a developer-operated proxy. Data is used only to perform requested translations, retain preferences, and reduce duplicate translation.</p></article>
+        <article class="policy-card"><h2>Control and deletion</h2><p>Users can clear the translation cache or reset all settings from the options page. Removing the extension deletes browser-local data. Browser-account synchronization data is controlled by the browser provider.</p></article>
+        <article class="policy-card"><h2>Contact</h2><p>Use <a href="https://github.com/Tokenyet/my_translate/issues">GitHub Issues</a> for general questions. Use <a href="https://github.com/Tokenyet/my_translate/security/advisories/new">GitHub private vulnerability reporting</a> for security issues, and never include API keys, private page content, or sensitive URLs in a public issue.</p></article>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-inner shell"><span>My Translate · MIT License</span><div class="footer-links"><a href="index.html">Home</a><a href="support.html">Support</a><a href="https://github.com/Tokenyet/my_translate">Source</a></div></div></footer>
+  </body>
+</html>

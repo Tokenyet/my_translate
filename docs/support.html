@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Support — My Translate</title>
+    <meta name="description" content="My Translate browser support, language model, API provider, and webpage troubleshooting.">
+    <link rel="canonical" href="https://tokenyet.github.io/my_translate/support.html">
+    <link rel="stylesheet" href="site.css">
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header"><nav class="nav shell" aria-label="Primary navigation"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">譯</span><span>My Translate</span></a><div class="nav-links"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/Tokenyet/my_translate">GitHub</a><div class="language-switcher" aria-label="Language"><a data-language="zh-TW" href="?lang=zh-TW">繁中</a><a data-language="en" href="?lang=en">EN</a></div></div></nav></header>
+
+    <main class="shell" data-lang-panel="zh-TW">
+      <header class="page-hero"><p class="eyebrow">Support</p><h1>先從翻譯方式與頁面類型開始檢查</h1><p>多數問題與瀏覽器支援、首次語言模型下載、AI 端點設定或受限制頁面有關。</p></header>
+      <section class="page-content support-grid">
+        <article class="card"><h2>裝置端翻譯顯示不可用</h2><p>確認使用 Chrome 138 以上桌面版，並在一般網頁上直接點擊頁面邊緣按鈕。Edge、行動版或不支援的語言組合可在設定中改用 AI provider。</p></article>
+        <article class="card"><h2>語言模型下載失敗</h2><p>保持網路連線並重試。企業政策可能停用 Chrome 內建模型；若持續不可用，切換到 OpenAI 或相容 provider。</p></article>
+        <article class="card"><h2>AI provider 連線失敗</h2><p>重新確認 Base URL、API Key 與模型名稱，並允許擴充功能存取該端點的精確 origin。可先在設定頁使用「測試連線」。</p></article>
+        <article class="card"><h2>部分內容沒有翻譯</h2><p>導覽、表單、程式碼、Canvas、SVG、媒體與隱藏內容會刻意略過。若正文被錯誤排除，請附公開測試網址與最小重現步驟回報。</p></article>
+        <article class="card"><h2>按鈕沒有出現</h2><p><code>chrome://</code>、擴充功能商店、瀏覽器內部頁面及部分受保護頁面不允許 content script。重新載入擴充功能後，再測試一般 HTTP/HTTPS 網頁。</p></article>
+        <article class="card"><h2>譯文或設定看起來過期</h2><p>設定頁可清除翻譯快取或重設全部設定。切換 provider、模型或目標語言後若結果異常，先清除快取再重試。</p></article>
+      </section>
+      <section class="privacy-banner"><div><h2>還是無法解決？</h2><p>建立 issue 時請提供擴充功能版本、瀏覽器版本、翻譯方式、最小重現步驟與去除私人資料後的錯誤訊息。不要貼上 API Key 或私人頁面內容。</p></div><a class="button" href="https://github.com/Tokenyet/my_translate/issues/new?template=bug_report.yml">回報問題</a></section>
+      <div class="section"></div>
+    </main>
+
+    <main class="shell" data-lang-panel="en" hidden>
+      <header class="page-hero"><p class="eyebrow">Support</p><h1>Start with the translation method and page type</h1><p>Most issues come from browser support, first-time model downloads, AI endpoint settings, or restricted browser pages.</p></header>
+      <section class="page-content support-grid">
+        <article class="card"><h2>On-device translation is unavailable</h2><p>Use Chrome 138 or newer on desktop and click the page-edge button directly on a normal webpage. Edge, mobile browsers, and unsupported language pairs can use an AI provider instead.</p></article>
+        <article class="card"><h2>The language model will not download</h2><p>Stay online and retry. Enterprise policy may disable Chrome's built-in models. Switch to OpenAI or a compatible provider if the model remains unavailable.</p></article>
+        <article class="card"><h2>The AI provider cannot connect</h2><p>Recheck the Base URL, API key, and model, then allow access to that endpoint's exact origin. Use <strong>Test connection</strong> in settings before translating a page.</p></article>
+        <article class="card"><h2>Some content is not translated</h2><p>Navigation, forms, code, Canvas, SVG, media, and hidden content are intentionally skipped. Report incorrectly excluded main content with a public test URL and minimal steps.</p></article>
+        <article class="card"><h2>The page-edge button is missing</h2><p><code>chrome://</code>, extension stores, browser-internal pages, and some protected pages block content scripts. Reload the extension and test a normal HTTP or HTTPS page.</p></article>
+        <article class="card"><h2>Results or settings look stale</h2><p>Clear the translation cache or reset settings from the options page. After changing provider, model, or target language, clear the cache before retesting unexpected output.</p></article>
+      </section>
+      <section class="privacy-banner"><div><h2>Still blocked?</h2><p>Include the extension version, browser version, translation method, minimal steps, and a sanitized error message. Never paste an API key or private page content.</p></div><a class="button" href="https://github.com/Tokenyet/my_translate/issues/new?template=bug_report.yml">Report an issue</a></section>
+      <div class="section"></div>
+    </main>
+
+    <footer class="site-footer"><div class="footer-inner shell"><span>My Translate · MIT License</span><div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="https://github.com/Tokenyet/my_translate">Source</a></div></div></footer>
+  </body>
+</html>

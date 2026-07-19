@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Translate — On-device webpage translation</title>
+    <meta name="description" content="Translate webpage text on-device in Chrome, with optional bring-your-own OpenAI-compatible providers and configurable bilingual rendering.">
+    <link rel="canonical" href="https://tokenyet.github.io/my_translate/">
+    <link rel="stylesheet" href="site.css">
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">譯</span><span>My Translate</span></a>
+        <div class="nav-links">
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/Tokenyet/my_translate">GitHub</a>
+          <div class="language-switcher" aria-label="Language">
+            <a data-language="zh-TW" href="?lang=zh-TW">繁中</a>
+            <a data-language="en" href="?lang=en">EN</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main data-lang-panel="zh-TW">
+      <section class="hero shell">
+        <div>
+          <p class="eyebrow">Chrome 裝置端翻譯</p>
+          <h1>翻譯網頁，<span>預設不必把段落送上雲端。</span></h1>
+          <p class="lede">My Translate 使用 Chrome 內建語言模型在裝置上翻譯一般網頁文字；需要更強上下文時，再選用自己的 OpenAI 或相容 API。</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/Tokenyet/my_translate#本機安裝">從原始碼安裝</a>
+            <a class="button secondary" href="https://github.com/Tokenyet/my_translate">查看 GitHub</a>
+          </div>
+          <p class="availability">Chrome 138+ 桌面版支援裝置端模式 · Chrome Web Store 版本準備中</p>
+        </div>
+        <div class="preview-window" aria-label="翻譯呈現預覽">
+          <div class="window-bar"><i></i><i></i><i></i><span>example.com/article</span></div>
+          <div class="article-preview">
+            <h3>Designing software that respects attention</h3>
+            <p class="original">A useful tool should stay out of the way until the moment it is needed.</p>
+            <p class="translation">實用的工具平時不應干擾使用者，只在需要的時候出現。</p>
+            <p class="original">Clear boundaries make complex systems easier to trust.</p>
+            <p class="translation">清楚的界線，讓複雜系統更容易被理解與信任。</p>
+          </div>
+          <span class="edge-button" aria-hidden="true">譯</span>
+        </div>
+      </section>
+
+      <section class="section shell">
+        <div class="section-heading">
+          <p class="eyebrow">Focused by design</p>
+          <h2>把翻譯放回原本閱讀的位置</h2>
+          <p>保留頁面結構與每段內容的身份，讓譯文、還原與動態頁面更新都能各自正確運作。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card"><span class="card-icon">01</span><h3>裝置端為預設</h3><p>Chrome Language Detector 與 Translator API 在本機處理文字，不需要 API Key；首次使用語言組合時才下載模型。</p></article>
+          <article class="card"><span class="card-icon">02</span><h3>尊重頁面結構</h3><p>辨識標題、段落、清單、引用與 metadata，逐段呈現與還原；導覽、表單、程式碼及媒體預設略過。</p></article>
+          <article class="card"><span class="card-icon">03</span><h3>需要時才用 AI</h3><p>可自行設定 OpenAI 或 OpenAI-compatible 端點，取得相鄰段落的上下文理解與自訂模型能力。</p></article>
+        </div>
+      </section>
+
+      <section class="section shell">
+        <div class="section-heading"><p class="eyebrow">Simple workflow</p><h2>三個步驟開始閱讀</h2></div>
+        <div class="steps">
+          <article class="card"><span class="card-number">1</span><h3>開啟一般網頁</h3><p>在 Chrome 的 HTTP 或 HTTPS 頁面上，找到貼齊頁面邊緣的「譯」按鈕。</p></article>
+          <article class="card"><span class="card-number">2</span><h3>點一下開始翻譯</h3><p>首次使用特定語言時，Chrome 可能下載裝置端語言模型；按鈕會顯示目前狀態。</p></article>
+          <article class="card"><span class="card-number">3</span><h3>依閱讀方式調整</h3><p>從工具列快速切換目標語言、雙語／取代模式，並可記住指定 hostname 的自動翻譯規則。</p></article>
+        </div>
+      </section>
+
+      <section class="section shell">
+        <div class="privacy-banner">
+          <div><h2>資料流向由翻譯方式決定</h2><p>裝置端模式不會把網頁文字送到外部翻譯服務。只有主動選用 AI provider 時，符合條件的網頁文字與 API Key 才會直接送往你設定的端點；本專案沒有開發者營運的代理伺服器、分析或廣告。</p></div>
+          <a class="button secondary" href="privacy.html?lang=zh-TW">閱讀隱私政策</a>
+        </div>
+      </section>
+    </main>
+
+    <main data-lang-panel="en" hidden>
+      <section class="hero shell">
+        <div>
+          <p class="eyebrow">On-device in Chrome</p>
+          <h1>Translate the web <span>without sending every paragraph to the cloud.</span></h1>
+          <p class="lede">My Translate uses Chrome's built-in language models for on-device webpage translation. Bring your own OpenAI or compatible API only when you want stronger context.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/Tokenyet/my_translate#本機安裝">Install from source</a>
+            <a class="button secondary" href="https://github.com/Tokenyet/my_translate">View on GitHub</a>
+          </div>
+          <p class="availability">On-device mode requires Chrome 138+ desktop · Chrome Web Store release in preparation</p>
+        </div>
+        <div class="preview-window" aria-label="Translation rendering preview">
+          <div class="window-bar"><i></i><i></i><i></i><span>example.com/article</span></div>
+          <div class="article-preview">
+            <h3>Designing software that respects attention</h3>
+            <p class="original">A useful tool should stay out of the way until the moment it is needed.</p>
+            <p class="translation">實用的工具平時不應干擾使用者，只在需要的時候出現。</p>
+            <p class="original">Clear boundaries make complex systems easier to trust.</p>
+            <p class="translation">清楚的界線，讓複雜系統更容易被理解與信任。</p>
+          </div>
+          <span class="edge-button" aria-hidden="true">譯</span>
+        </div>
+      </section>
+
+      <section class="section shell">
+        <div class="section-heading"><p class="eyebrow">Focused by design</p><h2>Keep translations where you are reading</h2><p>Each content unit retains its own identity so translation, restoration, and dynamic-page updates remain predictable.</p></div>
+        <div class="feature-grid">
+          <article class="card"><span class="card-icon">01</span><h3>On-device by default</h3><p>Chrome's Language Detector and Translator APIs process text locally without an API key. Models download only when a language pair is first needed.</p></article>
+          <article class="card"><span class="card-icon">02</span><h3>Page structure preserved</h3><p>Headings, paragraphs, lists, quotes, and metadata render independently. Navigation, forms, code, and media are skipped by default.</p></article>
+          <article class="card"><span class="card-icon">03</span><h3>AI when you choose it</h3><p>Configure OpenAI or an OpenAI-compatible endpoint when you want neighboring-paragraph context and custom model support.</p></article>
+        </div>
+      </section>
+
+      <section class="section shell">
+        <div class="section-heading"><p class="eyebrow">Simple workflow</p><h2>Start reading in three steps</h2></div>
+        <div class="steps">
+          <article class="card"><span class="card-number">1</span><h3>Open a normal webpage</h3><p>On an HTTP or HTTPS page in Chrome, find the half-hidden translation button along the page edge.</p></article>
+          <article class="card"><span class="card-number">2</span><h3>Click to translate</h3><p>Chrome may download an on-device language model the first time a language pair is used. The button reports progress and errors.</p></article>
+          <article class="card"><span class="card-number">3</span><h3>Adjust the reading view</h3><p>Quickly switch target language, bilingual or replacement mode, and exact-hostname automatic translation from the toolbar.</p></article>
+        </div>
+      </section>
+
+      <section class="section shell">
+        <div class="privacy-banner">
+          <div><h2>The translation method determines where data goes</h2><p>On-device mode does not send webpage text to an external translation service. Text and your API key go directly to the configured endpoint only when you select an AI provider. There is no developer-operated proxy, analytics, or advertising.</p></div>
+          <a class="button secondary" href="privacy.html?lang=en">Read the privacy policy</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-inner shell"><span>My Translate · MIT License</span><div class="footer-links"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/Tokenyet/my_translate">Source</a></div></div></footer>
+  </body>
+</html>

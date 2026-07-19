@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and troubleshooting
+    url: https://tokenyet.github.io/my_translate/support.html
+    about: Check browser support, language models, API settings, and known page limitations first.
+  - name: Privacy policy
+    url: https://tokenyet.github.io/my_translate/privacy.html
+    about: Review what stays on-device and what is sent to an optional AI provider.
+  - name: Private security report
+    url: https://github.com/Tokenyet/my_translate/security/advisories/new
+    about: Report vulnerabilities privately instead of opening a public issue.

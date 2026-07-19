@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a focused improvement to webpage translation or project tooling.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the user problem before proposing implementation details.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Proposed workflow
+      description: Explain what the user would do and what result they would get.
+    validations:
+      required: true
+  - type: textarea
+    id: pages
+    attributes:
+      label: Example pages or content
+      description: Use public examples and remove personal or account-specific data.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

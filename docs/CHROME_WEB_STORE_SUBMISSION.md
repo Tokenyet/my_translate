@@ -4,7 +4,7 @@ This document is a local draft. It does not indicate that a dashboard listing wa
 
 ## Single purpose
 
-Translate selected main webpage content through an AI translation API chosen and configured by the user, while preserving the original page structure.
+Translate selected main webpage content on-device by default, with optional user-configured AI providers, while preserving the original page structure.
 
 ## Permission justifications
 
@@ -12,17 +12,13 @@ Translate selected main webpage content through an AI translation API chosen and
 
 Stores non-sensitive translation preferences, display styles, floating-button position, and exact-hostname auto-translate rules in `chrome.storage.sync`. Stores the user-provided API key and translation cache in `chrome.storage.local`. The local API key is not synchronized.
 
-### Required host permission: `https://api.openai.com/*`
-
-Allows the background service worker to send user-requested text translation requests to OpenAI when OpenAI is selected. The extension does not contact OpenAI before the user provides a key and activates or configures translation.
-
 ### Optional host permissions: `https://*/*`, `http://*/*`
 
-When the user selects an OpenAI-compatible provider, the extension requests permission only for that provider's exact origin. This permits the background service worker to call the custom endpoint. The broad optional patterns only make those per-origin requests possible; they are not granted at installation.
+When the user selects OpenAI or an OpenAI-compatible provider, the extension requests permission only for that provider's exact origin. This permits the background service worker to call the selected endpoint. The broad optional patterns only make those per-origin requests possible; they are not granted at installation. The default on-device mode does not request a translation-service origin.
 
 ### Website access / content-script matches
 
-The content script runs on normal HTTP and HTTPS pages so the user can invoke translation using the in-page edge button and so an explicit hostname auto-translate rule can work on page load. It identifies eligible main content, applies built-in site rules where available, modifies translated text presentation, and monitors dynamically inserted text. It skips navigation selected by those rules, forms, editable controls, code, media, SVG, Canvas, and extension UI. Nearby content items may be sent together for translation context, but each result is mapped back to its original element. Text is sent externally only when translation is active.
+The content script runs on normal HTTP and HTTPS pages so the user can invoke translation using the in-page edge button and so an explicit hostname auto-translate rule can work on page load. It identifies eligible main content, applies built-in site rules where available, modifies translated text presentation, and monitors dynamically inserted text. It skips navigation selected by those rules, forms, editable controls, code, media, SVG, Canvas, and extension UI. In the default mode, Chrome's built-in Language Detector and Translator APIs process text on-device. Nearby content items are sent externally only while translation is active and only after the user selects an AI provider.
 
 ## Remote code
 
@@ -32,7 +28,7 @@ No, I am not using remote code. All executable JavaScript, HTML, CSS, and assets
 
 Conservatively disclose:
 
-- Website content: page text selected by the extension's eligibility rules is sent to the user's chosen translation API while translation is active.
+- Website content: page text selected by the extension's eligibility rules is processed on-device by default. It is sent externally only if the user selects and configures an AI provider.
 - Authentication information: the user-provided API Key is stored locally and sent only to the selected API endpoint for authentication.
 - Web history: exact hostnames with an explicit auto-translate rule may be stored in browser sync storage.
 
@@ -40,18 +36,18 @@ The extension uses these data only to provide user-requested translation and sav
 
 ## Required URLs
 
-- Privacy policy URL: pending public hosting.
-- Homepage URL: pending public hosting.
-- Support URL: pending public hosting.
+- Privacy policy URL: https://tokenyet.github.io/my_translate/privacy.html
+- Homepage URL: https://tokenyet.github.io/my_translate/
+- Support URL: https://tokenyet.github.io/my_translate/support.html
 
 ## Reviewer steps
 
-1. Install the extension and open its settings page.
-2. Enter a working OpenAI API Key, Base URL, and model, then select **Test connection**.
-3. Open a normal HTTP or HTTPS article page.
-4. Click the half-hidden **譯** button at the page edge.
-5. Confirm that translated text appears below the original.
-6. Use the toolbar popup to switch to replacement mode and enable the exact-hostname auto-translate rule.
-7. Click the edge button again to restore the original page.
+1. Install the extension in Chrome 138 or newer on desktop. The default translation method is **On-device translation**.
+2. Open a normal HTTP or HTTPS English article page.
+3. Click the half-hidden **譯** button at the page edge. If Chrome needs a language model, wait for its download to complete.
+4. Confirm that translated text appears below the original without entering an API Key.
+5. Open the dark toolbar popup. Confirm that it can switch the available translation method, target language, and replacement mode, then enable the exact-hostname auto-translate rule. An AI provider appears here only after its API Key has been configured in settings.
+6. Click the edge button again to restore the original page.
+7. Optional AI-provider review: select OpenAI in settings, grant permission for the exact API origin, enter a working Key and model, then select **Test connection**.
 
 Browser-internal pages such as `chrome://` and extension-store pages do not allow content-script execution.

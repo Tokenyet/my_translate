@@ -1,6 +1,6 @@
 # 翻譯架構
 
-My Translate 將內容辨識、AI 上下文、翻譯結果與 DOM 呈現分開處理。核心原則是：**相鄰內容一起理解，每個原始單位分別呈現。**
+My Translate 將內容辨識、翻譯引擎、翻譯結果與 DOM 呈現分開處理。核心原則是：**每個原始單位分別呈現，翻譯引擎可替換。**
 
 ## 流程
 
@@ -8,9 +8,10 @@ My Translate 將內容辨識、AI 上下文、翻譯結果與 DOM 呈現分開�
 2. 通用排除規則略過導覽、表單、程式碼、媒體、隱藏元素與擴充功能 UI。
 3. 若 hostname 有 `SiteRule`，再套用該網站的內容範圍、排除 selector、內容角色與上下文容器。
 4. 每個自然 DOM 單位建立獨立 `TextUnit`，保留原始元素、文字節點、內容角色及唯一 ID。
-5. 同一上下文容器中的相鄰 `TextUnit` 會放進同一 API 批次，但不會合併成單一文字或輸出節點。
-6. AI 必須按原 ID 回傳相同數量的結果；缺項只標記該項失敗。
-7. Renderer 依每個單位的角色回填原位置，並保留完整還原所需的原始文字節點。
+5. 預設裝置端路徑以相鄰 `TextUnit` 偵測來源語言，再依序呼叫 Chrome Translator API；語言偵測器與語言組合 session 會在目前頁面重用。
+6. AI provider 路徑會把同一上下文容器中的相鄰 `TextUnit` 放進同一 API 批次，但不會合併成單一文字或輸出節點。
+7. 兩種路徑都必須按原 ID 回傳結果；缺項只標記該項失敗。
+8. Renderer 依每個單位的角色回填原位置，並保留完整還原所需的原始文字節點。
 
 ## 內容角色
 
@@ -32,7 +33,9 @@ My Translate 將內容辨識、AI 上下文、翻譯結果與 DOM 呈現分開�
 
 ## 快取與動態內容
 
-快取以原文、目標語言、供應商、Base URL、模型與提示版本建立鍵。提示或分段策略改變時必須更新 `PROMPT_VERSION`，避免沿用不相容的舊譯文。
+快取以原文、目標語言、翻譯引擎及提示版本建立鍵；遠端 provider 另納入 Base URL 與模型。提示或分段策略改變時必須更新 `PROMPT_VERSION`，避免沿用不相容的舊譯文。
+
+Chrome Translator 與 Language Detector API 只能在 document context 使用，不能放進 MV3 service worker。裝置端路徑因此在 content script 執行；OpenAI 與相容 provider 仍由 background service worker 保管 Key、控制並行與執行網路請求。
 
 `MutationObserver` 只收集未處理的新節點。停止翻譯後會中止監聽、移除譯文並恢復所有原始文字。
 

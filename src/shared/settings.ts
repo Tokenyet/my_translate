@@ -13,12 +13,12 @@ export function normalizeSyncState(input: unknown): SyncState {
   const position = raw.iconPosition ?? DEFAULT_SYNC_STATE.iconPosition;
   return {
     provider: {
-      type: provider.type === 'compatible' ? 'compatible' : 'openai',
+      type: provider.type === 'compatible' || provider.type === 'openai' ? provider.type : 'builtin',
       baseUrl: normalizeBaseUrl(provider.baseUrl),
       model: provider.model?.trim() || DEFAULT_SYNC_STATE.provider.model,
     },
     translation: {
-      targetLanguage: translation.targetLanguage?.trim() || DEFAULT_SYNC_STATE.translation.targetLanguage,
+      targetLanguage: normalizeTargetLanguage(translation.targetLanguage),
       displayMode: translation.displayMode === 'replace' ? 'replace' : 'bilingual',
       concurrency: Math.min(8, Math.max(1, Number(translation.concurrency) || 4)),
     },
@@ -36,6 +36,25 @@ export function normalizeSyncState(input: unknown): SyncState {
       topRatio: Math.min(0.9, Math.max(0.1, Number(position.topRatio) || 0.55)),
     },
   };
+}
+
+export function normalizeTargetLanguage(value: string | undefined): string {
+  const trimmed = value?.trim();
+  if (!trimmed) return DEFAULT_SYNC_STATE.translation.targetLanguage;
+  const legacyNames: Record<string, string> = {
+    'Traditional Chinese (Taiwan)': 'zh-Hant',
+    'Traditional Chinese': 'zh-Hant',
+    'Simplified Chinese': 'zh',
+    English: 'en',
+    Japanese: 'ja',
+    Korean: 'ko',
+  };
+  if (legacyNames[trimmed]) return legacyNames[trimmed];
+  try {
+    return Intl.getCanonicalLocales(trimmed)[0] || DEFAULT_SYNC_STATE.translation.targetLanguage;
+  } catch {
+    return DEFAULT_SYNC_STATE.translation.targetLanguage;
+  }
 }
 
 function validColor(value: string | undefined, fallback: string): string {

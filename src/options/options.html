@@ -3,18 +3,20 @@
   <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Translate Settings</title><link rel="stylesheet" href="../ui/common.css"><link rel="stylesheet" href="options.css"></head>
   <body>
     <main>
-      <header><div class="logo">譯</div><div><h1 data-i18n="settingsTitle">My Translate 設定</h1><p data-i18n="settingsIntro">設定 AI 服務、翻譯方式與文字樣式。</p></div></header>
+      <header><div class="logo">譯</div><div><h1 data-i18n="settingsTitle">My Translate 設定</h1><p data-i18n="settingsIntro">選擇翻譯方式、目標語言與文字樣式。</p></div></header>
       <form id="settingsForm">
-        <section class="card"><h2 data-i18n="providerTitle">AI 翻譯服務</h2><div class="grid">
-          <label class="field"><span data-i18n="providerType">服務類型</span><select id="providerType"><option value="openai">OpenAI</option><option value="compatible">OpenAI-compatible</option></select></label>
-          <label class="field"><span data-i18n="model">模型</span><div class="model-row"><select id="model" required></select><button id="refreshModels" type="button" class="secondary" data-i18n="refreshModels">重新載入</button></div><input id="customModel" class="hidden" autocomplete="off" data-i18n-placeholder="customModelPlaceholder" placeholder="輸入模型 ID"></label>
-          <label class="field full"><span data-i18n="baseUrl">Base URL</span><input id="baseUrl" type="url" required autocomplete="off"></label>
-          <label class="field full"><span data-i18n="apiKey">API Key</span><div class="password-row"><input id="apiKey" type="password" autocomplete="off" placeholder="sk-…"><button id="showKey" type="button" class="secondary" data-i18n="show">顯示</button></div><small data-i18n="keyWarning">Key 僅保存在此瀏覽器的本機儲存空間，但不是加密保管。</small></label>
-        </div><div class="actions"><button id="testConnection" type="button" class="secondary" data-i18n="testConnection">測試連線</button></div><p id="connectionStatus" class="status"></p></section>
+        <section class="card"><h2 data-i18n="providerTitle">翻譯引擎</h2><div class="grid">
+          <label class="field full"><span data-i18n="providerType">翻譯方式</span><select id="providerType"><option value="builtin" data-i18n="providerBuiltin">裝置端翻譯（免費、預設）</option><option value="openai">OpenAI</option><option value="compatible">OpenAI-compatible</option></select><small id="providerHint" class="provider-hint"></small></label>
+          <div id="remoteProviderFields" class="grid nested-grid full">
+            <label class="field"><span data-i18n="model">模型</span><div class="model-row"><select id="model" required></select><button id="refreshModels" type="button" class="secondary" data-i18n="refreshModels">重新載入</button></div><input id="customModel" class="hidden" autocomplete="off" data-i18n-placeholder="customModelPlaceholder" placeholder="輸入模型 ID"></label>
+            <label class="field full"><span data-i18n="baseUrl">Base URL</span><input id="baseUrl" type="url" required autocomplete="off"></label>
+            <label class="field full"><span data-i18n="apiKey">API Key</span><div class="password-row"><input id="apiKey" type="password" autocomplete="off" placeholder="sk-…"><button id="showKey" type="button" class="secondary" data-i18n="show">顯示</button></div><small data-i18n="keyWarning">Key 僅保存在此瀏覽器的本機儲存空間，但不是加密保管。</small></label>
+          </div>
+        </div><div class="actions"><button id="testConnection" type="button" class="secondary" data-i18n="prepareBuiltIn">準備並測試裝置端翻譯</button></div><p id="connectionStatus" class="status"></p></section>
         <section class="card"><h2 data-i18n="translationTitle">翻譯</h2><div class="grid">
-          <label class="field"><span data-i18n="targetLanguage">目標語言</span><input id="targetLanguage" required></label>
+          <label class="field"><span data-i18n="targetLanguage">目標語言</span><select id="targetLanguage" required></select></label>
           <label class="field"><span data-i18n="displayMode">顯示方式</span><select id="displayMode"><option value="bilingual" data-i18n="bilingual">原文下方顯示翻譯</option><option value="replace" data-i18n="replace">取代原文</option></select></label>
-          <label class="field"><span data-i18n="concurrency">同時請求數</span><input id="concurrency" type="number" min="1" max="8" required></label>
+          <label id="concurrencyField" class="field"><span data-i18n="concurrency">同時請求數</span><input id="concurrency" type="number" min="1" max="8" required></label>
         </div></section>
         <section class="card"><h2 data-i18n="styleTitle">翻譯文字樣式</h2><div class="grid style-grid">
           <label class="field full"><span data-i18n="colorMode">配色方式</span><select id="colorMode"><option value="auto" data-i18n="colorModeAuto">根據網頁背景自動調整</option><option value="custom" data-i18n="colorModeCustom">使用自訂顏色</option></select><small data-i18n="colorModeHint">自動配色會逐段偵測深色或淺色背景，保持文字清楚但不搶眼。</small></label>

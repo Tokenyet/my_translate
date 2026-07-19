@@ -4,12 +4,12 @@ export const PROMPT_VERSION = 'v2-context-items';
 
 export const DEFAULT_SYNC_STATE: SyncState = {
   provider: {
-    type: 'openai',
+    type: 'builtin',
     baseUrl: 'https://api.openai.com/v1',
     model: 'gpt-4.1-mini',
   },
   translation: {
-    targetLanguage: 'Traditional Chinese (Taiwan)',
+    targetLanguage: 'zh-Hant',
     displayMode: 'bilingual',
     concurrency: 4,
   },

@@ -1,7 +1,7 @@
 export type DisplayMode = 'replace' | 'bilingual';
 export type BorderStyle = 'none' | 'solid' | 'dashed';
 export type ColorMode = 'auto' | 'custom';
-export type ProviderType = 'openai' | 'compatible';
+export type ProviderType = 'builtin' | 'openai' | 'compatible';
 
 export interface ProviderPublicConfig {
   type: ProviderType;
@@ -62,6 +62,7 @@ export interface TranslationItemResult {
   id: string;
   ok: boolean;
   translatedText?: string;
+  skipped?: boolean;
   error?: string;
 }
 
@@ -71,7 +72,7 @@ export interface TranslationResult {
   results: TranslationItemResult[];
 }
 
-export type PageStatus = 'idle' | 'loading' | 'active' | 'partial-error';
+export type PageStatus = 'idle' | 'loading' | 'downloading' | 'active' | 'partial-error' | 'needs-action';
 
 export type RuntimeMessage =
   | TranslationRequest

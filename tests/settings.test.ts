@@ -1,11 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeBaseUrl, normalizeSyncState, shouldAutoTranslate } from '../src/shared/settings';
+import { normalizeBaseUrl, normalizeSyncState, normalizeTargetLanguage, shouldAutoTranslate } from '../src/shared/settings';
 
 describe('settings normalization', () => {
   it('clamps concurrency and icon position', () => {
     const state = normalizeSyncState({ translation: { targetLanguage: 'Japanese', displayMode: 'replace', concurrency: 99 }, iconPosition: { side: 'left', topRatio: -2 } });
     expect(state.translation.concurrency).toBe(8);
     expect(state.iconPosition).toEqual({ side: 'left', topRatio: 0.1 });
+  });
+  it('uses the built-in translator and a BCP 47 target by default', () => {
+    const state = normalizeSyncState({});
+    expect(state.provider.type).toBe('builtin');
+    expect(state.translation.targetLanguage).toBe('zh-Hant');
+  });
+  it('migrates legacy language names to BCP 47 tags', () => {
+    expect(normalizeTargetLanguage('Traditional Chinese (Taiwan)')).toBe('zh-Hant');
+    expect(normalizeTargetLanguage('Japanese')).toBe('ja');
+    expect(normalizeTargetLanguage('not a language tag!')).toBe('zh-Hant');
   });
   it('normalizes endpoint trailing slash and rejects non-http protocols', () => {
     expect(normalizeBaseUrl('https://example.com/v1/')).toBe('https://example.com/v1');

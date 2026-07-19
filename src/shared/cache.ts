@@ -9,7 +9,8 @@ export async function makeCacheKey(
   targetLanguage: string,
   provider: ProviderPublicConfig,
 ): Promise<string> {
-  const input = JSON.stringify([PROMPT_VERSION, text, 'auto', targetLanguage, provider.type, provider.baseUrl, provider.model]);
+  const providerIdentity = provider.type === 'builtin' ? [provider.type] : [provider.type, provider.baseUrl, provider.model];
+  const input = JSON.stringify([PROMPT_VERSION, text, 'auto', targetLanguage, ...providerIdentity]);
   const bytes = new TextEncoder().encode(input);
   const hash = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');

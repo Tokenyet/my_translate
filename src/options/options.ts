@@ -3,6 +3,8 @@ import { DEFAULT_SYNC_STATE } from '../shared/defaults';
 import { loadSecret, loadSyncState, saveSecret, saveSyncState } from '../shared/settings';
 import type { BorderStyle, ColorMode, DisplayMode, ProviderType, RuntimeMessage, SyncState } from '../shared/types';
 import { applyStyle } from '../content/renderer';
+import { BUILTIN_TRANSLATION_LANGUAGES, languageDisplayName } from '../shared/languages';
+import { BuiltInTranslator } from '../content/builtinTranslator';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const form = $('#settingsForm') as HTMLFormElement;
@@ -10,6 +12,7 @@ let state: SyncState;
 let savedModel = '';
 
 localize();
+populateTargetLanguages();
 void load();
 
 form.addEventListener('submit', async (event) => { event.preventDefault(); await save(); });
@@ -18,10 +21,29 @@ $('#showKey').addEventListener('click', () => {
   input.type = input.type === 'password' ? 'text' : 'password';
   $('#showKey').textContent = chrome.i18n.getMessage(input.type === 'password' ? 'show' : 'hide');
 });
+$('#providerType').addEventListener('change', updateProviderVisibility);
 $('#testConnection').addEventListener('click', async () => {
-  await save(false);
   const status = $('#connectionStatus'); status.textContent = chrome.i18n.getMessage('testing'); status.className = 'status';
   try {
+    if ((($('#providerType') as HTMLSelectElement).value as ProviderType) === 'builtin') {
+      const translator = new BuiltInTranslator();
+      const [result] = await translator.translate(
+        [{ id: 'test', text: 'Hello' }],
+        ($('#targetLanguage') as HTMLSelectElement).value,
+        'en',
+        ({ stage, percent }) => {
+          status.textContent = stage === 'downloading'
+            ? chrome.i18n.getMessage('downloadingLanguageModel', [String(percent ?? 0)])
+            : chrome.i18n.getMessage('testing');
+        },
+      );
+      translator.destroy();
+      if (!result.ok || !result.translatedText) throw new Error(chrome.i18n.getMessage(result.error || 'builtInFailed'));
+      await save(false);
+      status.textContent = `${chrome.i18n.getMessage('builtInReady')}: ${result.translatedText}`; status.className = 'status success';
+      return;
+    }
+    await save(false);
     const result = await chrome.runtime.sendMessage({ type: 'TEST_CONNECTION' } satisfies RuntimeMessage);
     if (!result?.ok) throw new Error(result?.error || 'Connection failed');
     status.textContent = `${chrome.i18n.getMessage('connectionSuccess')}: ${result.translatedText}`; status.className = 'status success';
@@ -48,14 +70,14 @@ async function load(): Promise<void> {
   ($('#targetLanguage') as HTMLInputElement).value = state.translation.targetLanguage;
   ($('#displayMode') as HTMLSelectElement).value = state.translation.displayMode;
   ($('#concurrency') as HTMLInputElement).value = String(state.translation.concurrency);
-  fillStyle(); updatePreview(); await updateCacheStats();
-  if (secret.apiKey) await refreshModels(false);
+  fillStyle(); updatePreview(); updateProviderVisibility(); await updateCacheStats();
+  if (secret.apiKey && state.provider.type !== 'builtin') await refreshModels(false);
 }
 
 async function save(showStatus = true): Promise<void> {
   const baseUrl = ($('#baseUrl') as HTMLInputElement).value.trim();
   const providerType = ($('#providerType') as HTMLSelectElement).value as ProviderType;
-  if (providerType === 'compatible') await requestEndpointPermission(baseUrl);
+  if (providerType !== 'builtin') await requestEndpointPermission(baseUrl);
   state.provider = { type: providerType, baseUrl, model: selectedModel() };
   state.translation = { targetLanguage: ($('#targetLanguage') as HTMLInputElement).value.trim(), displayMode: ($('#displayMode') as HTMLSelectElement).value as DisplayMode, concurrency: Number(($('#concurrency') as HTMLInputElement).value) };
   readStyle();
@@ -111,6 +133,7 @@ function localize(): void {
 }
 
 async function refreshModels(showResult: boolean): Promise<void> {
+  if ((($('#providerType') as HTMLSelectElement).value as ProviderType) === 'builtin') return;
   const button = $('#refreshModels') as HTMLButtonElement;
   const status = $('#connectionStatus');
   button.disabled = true;
@@ -126,6 +149,24 @@ async function refreshModels(showResult: boolean): Promise<void> {
     populateModels([], savedModel || state.provider.model);
     if (showResult) { status.textContent = error instanceof Error ? error.message : String(error); status.className = 'status error'; }
   } finally { button.disabled = false; }
+}
+
+function updateProviderVisibility(): void {
+  const builtin = ($('#providerType') as HTMLSelectElement).value === 'builtin';
+  const remoteFields = $('#remoteProviderFields');
+  remoteFields.classList.toggle('hidden', builtin);
+  remoteFields.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('input,select,button').forEach((control) => { control.disabled = builtin; });
+  $('#concurrencyField').classList.toggle('hidden', builtin);
+  ($('#concurrency') as HTMLInputElement).disabled = builtin;
+  $('#providerHint').textContent = chrome.i18n.getMessage(builtin ? 'providerBuiltinHint' : 'providerRemoteHint');
+  const testButton = $('#testConnection');
+  testButton.textContent = chrome.i18n.getMessage(builtin ? 'prepareBuiltIn' : 'testConnection');
+}
+
+function populateTargetLanguages(): void {
+  const select = $('#targetLanguage') as HTMLSelectElement;
+  const languages = [...BUILTIN_TRANSLATION_LANGUAGES].sort((a, b) => languageDisplayName(a).localeCompare(languageDisplayName(b)));
+  for (const language of languages) select.add(new Option(`${languageDisplayName(language)} (${language})`, language));
 }
 
 function populateModels(models: string[], current: string): void {

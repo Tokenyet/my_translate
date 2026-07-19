@@ -12,7 +12,7 @@
     "moduleDetection": "force",
     "noEmit": true,
     "strict": true,
-    "types": ["chrome", "vitest/globals"]
+    "types": ["chrome", "vitest/globals", "dom-chromium-ai"]
   },
   "include": ["src", "tests", "vite.config.ts", "eslint.config.js"]
 }

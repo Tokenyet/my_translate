@@ -59,7 +59,23 @@ try {
   const extensionSession = await browserCdp.send('Target.attachToTarget', { targetId: initialTargets.extensionPage.targetId, flatten: true });
   const extensionPage = browserCdp.session(extensionSession.sessionId);
   await extensionPage.send('Runtime.enable');
-  await extensionPage.evaluate(`chrome.storage.local.set({ providerSecret: { apiKey: 'temporary-e2e-key' } }).then(() => {document.querySelector('#apiKey').value='temporary-e2e-key'; return chrome.runtime.sendMessage({type:'CLEAR_CACHE'})})`, true);
+  await waitFor(() => extensionPage.evaluate(`Boolean(document.querySelector('#targetLanguage')?.value)`), 5000, 'options initialization');
+  await extensionPage.evaluate(`Promise.all([
+    chrome.storage.local.set({ providerSecret: { apiKey: 'temporary-e2e-key' } }),
+    chrome.storage.sync.set({ syncState: {
+      provider: {type:'openai',baseUrl:'https://api.openai.com/v1',model:'gpt-4.1-mini'},
+      translation: {targetLanguage:'zh-Hant',displayMode:'bilingual',concurrency:4}
+    } })
+  ]).then(async () => {
+    chrome.permissions.contains=async () => true;
+    document.querySelector('#apiKey').value='temporary-e2e-key';
+    document.querySelector('#providerType').value='openai';
+    document.querySelector('#providerType').dispatchEvent(new Event('change'));
+    const tabs=await chrome.tabs.query({});
+    await Promise.allSettled(tabs.filter(tab=>tab.id).map(tab=>chrome.tabs.sendMessage(tab.id,{type:'SETTINGS_CHANGED'})));
+    return chrome.runtime.sendMessage({type:'CLEAR_CACHE'});
+  })`, true);
+  await waitFor(() => extensionPage.evaluate(`document.querySelector('#providerType').value === 'openai' && !document.querySelector('#refreshModels').disabled`), 5000, 'OpenAI test provider selection');
 
   const workerTarget = await waitFor(async () => {
     const { targetInfos } = await browserCdp.send('Target.getTargets');
@@ -92,7 +108,7 @@ try {
     };
   `);
 
-  await extensionPage.evaluate(`document.querySelector('#refreshModels').click()`);
+  await extensionPage.evaluate(`document.querySelector('#refreshModels').click()`, false, true);
   try {
   await waitFor(() => extensionPage.evaluate(`Array.from(document.querySelector('#model').options).some(option => option.value === 'gpt-5.6-luna')`), 5000, 'model dropdown refresh');
   } catch (error) {
@@ -156,6 +172,28 @@ try {
   await waitFor(() => page.evaluate(`document.querySelectorAll('[data-my-translate-output]').length === 44`), 10000, 'hostname auto-translation');
   console.log('[e2e] hostname auto-translation ready');
 
+  const popupTarget = await browserCdp.send('Target.createTarget', { url: `chrome-extension://${extensionId}/src/popup/popup.html` });
+  const popupSession = await browserCdp.send('Target.attachToTarget', { targetId: popupTarget.targetId, flatten: true });
+  const popup = browserCdp.session(popupSession.sessionId);
+  await popup.send('Runtime.enable');
+  await popup.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 620, deviceScaleFactor: 1, mobile: false });
+  await waitFor(() => popup.evaluate(`document.querySelector('#providerType')?.value === 'openai' && document.querySelector('#targetLanguage')?.value === 'zh-Hant'`), 5000, 'popup quick settings initialization');
+  const popupState = await popup.evaluate(`({
+    providerOptions: Array.from(document.querySelector('#providerType').options).map(option => option.value),
+    rootBackground: getComputedStyle(document.documentElement).backgroundColor,
+    cardBackground: getComputedStyle(document.querySelector('.card')).backgroundColor
+  })`);
+  assert(popupState.providerOptions.includes('builtin') && popupState.providerOptions.includes('openai'), `popup provider options were incomplete: ${popupState.providerOptions}`);
+  assert(popupState.rootBackground === 'rgb(11, 16, 23)', `popup did not use its dark theme: ${popupState.rootBackground}`);
+  await popup.evaluate(`document.querySelector('#hostname').textContent='127.0.0.1'`);
+  const popupScreenshot = await popup.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  await writeFile(resolve('artifacts/popup-dark-e2e.png'), Buffer.from(popupScreenshot.data, 'base64'));
+  await popup.evaluate(`document.querySelector('#targetLanguage').value='ja';document.querySelector('#targetLanguage').dispatchEvent(new Event('change'))`, false, true);
+  await waitFor(() => worker.evaluate(`chrome.storage.sync.get('syncState').then(({syncState}) => syncState.translation.targetLanguage === 'ja')`, true), 5000, 'popup target language save');
+  await popup.evaluate(`document.querySelector('#targetLanguage').value='zh-Hant';document.querySelector('#targetLanguage').dispatchEvent(new Event('change'))`, false, true);
+  await waitFor(() => worker.evaluate(`chrome.storage.sync.get('syncState').then(({syncState}) => syncState.translation.targetLanguage === 'zh-Hant')`, true), 5000, 'popup target language restoration');
+  console.log('[e2e] popup quick settings and dark theme ready');
+
   console.log(JSON.stringify({
     browser: browserPath,
     extensionId,
@@ -171,6 +209,9 @@ try {
     floatingIconDragAndSnap: true,
     modelDropdownFromApi: true,
     adaptiveDarkTheme: true,
+    popupQuickProviderSwitch: true,
+    popupQuickTargetSwitch: true,
+    popupDarkTheme: true,
     providerCalls: stats.calls,
     peakParallelRequests: stats.peak,
   }, null, 2));
@@ -273,8 +314,8 @@ function connectCdpPipe(input, output) {
     session(sessionId) {
       return {
         send: (method, params = {}) => client.send(method, params, sessionId),
-        async evaluate(expression, awaitPromise = false) {
-          const result = await client.send('Runtime.evaluate', { expression, awaitPromise, returnByValue: true }, sessionId);
+        async evaluate(expression, awaitPromise = false, userGesture = false) {
+          const result = await client.send('Runtime.evaluate', { expression, awaitPromise, userGesture, returnByValue: true }, sessionId);
           if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
           return result.result.value;
         },

@@ -64,7 +64,6 @@ export async function translateWithProvider(
           { role: 'system', content: instruction },
           { role: 'user', content: JSON.stringify({ items }) },
         ],
-        response_format: { type: 'json_object' },
       };
   const response = await fetcher(endpoint, {
     method: 'POST',
